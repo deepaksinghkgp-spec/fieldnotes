@@ -1,0 +1,204 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>Field Notes · The tools are in. Will the work change?</title>
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+<link href="https://fonts.googleapis.com/css2?family=Fraunces:ital,opsz,wght@0,9..144,300;0,9..144,400;0,9..144,500;0,9..144,600;0,9..144,700;0,9..144,900;1,9..144,300;1,9..144,400;1,9..144,500;1,9..144,600&family=Inter:wght@300;400;500;600&display=swap" rel="stylesheet">
+<style>
+  :root{
+    --bg:#0D2A2C;
+    --bg2:#0F3034;
+    --ink:#F2ECDD;
+    --muted:#9DB3AE;
+    --teal:#74B7AF;
+    --coral:#E2774F;
+    --hair:rgba(242,236,221,0.13);
+    --serif:'Fraunces',Caladea,Georgia,'Times New Roman',serif;
+    --sans:'Inter',Carlito,'Helvetica Neue',Arial,sans-serif;
+  }
+  *{box-sizing:border-box;margin:0;padding:0;}
+  html{-webkit-font-smoothing:antialiased;text-rendering:optimizeLegibility;}
+  body{
+    background:var(--bg);
+    color:var(--ink);
+    font-family:var(--sans);
+    line-height:1.6;
+    padding:0 22px;
+  }
+  .wrap{max-width:680px;margin:0 auto;padding:0 0 90px;}
+
+  /* ---------- masthead ---------- */
+  .masthead{display:flex;align-items:center;justify-content:space-between;
+    padding:40px 0 22px;border-bottom:1px solid var(--hair);margin-bottom:64px;}
+  .brand{display:flex;align-items:center;gap:13px;}
+  .mark{width:30px;height:36px;flex:0 0 auto;}
+  .brand .pub{font-family:var(--sans);font-weight:600;letter-spacing:.34em;
+    font-size:12.5px;text-transform:uppercase;color:var(--ink);}
+  .brand .sub{font-size:10.5px;letter-spacing:.22em;text-transform:uppercase;
+    color:var(--muted);margin-top:3px;}
+  .issue{text-align:right;font-size:10.5px;letter-spacing:.2em;text-transform:uppercase;color:var(--muted);line-height:1.7;}
+
+  /* ---------- hero ---------- */
+  .kicker{font-family:var(--sans);font-size:11px;letter-spacing:.34em;
+    text-transform:uppercase;color:var(--teal);margin-bottom:26px;}
+  h1{font-family:var(--serif);font-weight:400;font-size:62px;line-height:1.02;
+    letter-spacing:-.01em;margin-bottom:26px;}
+  h1 .q{display:block;font-style:italic;color:var(--teal);font-weight:300;}
+  .dek{font-family:var(--serif);font-style:italic;font-weight:300;
+    font-size:21px;line-height:1.45;color:var(--muted);max-width:560px;}
+  .rule{height:1px;background:var(--hair);margin:52px 0;}
+
+  /* ---------- type system ---------- */
+  .body{font-size:16.5px;color:var(--ink);margin:0 0 22px;line-height:1.62;}
+  .mute{font-size:16.5px;color:var(--muted);margin:0 0 22px;line-height:1.62;}
+  .beat{font-family:var(--serif);font-weight:400;font-size:19px;line-height:1.5;
+    margin:0 0 22px;color:var(--ink);}
+  .giant{font-family:var(--serif);font-weight:500;font-size:37px;line-height:1.12;
+    letter-spacing:-.01em;margin:30px 0 26px;color:var(--ink);}
+  .giant em{font-style:italic;color:var(--teal);font-weight:400;}
+  .mega{font-family:var(--serif);font-weight:500;font-size:54px;line-height:1.04;
+    letter-spacing:-.015em;margin:40px 0 34px;color:var(--ink);}
+  .mega em{font-style:italic;color:var(--teal);font-weight:400;}
+  .word-divider{font-family:var(--serif);font-style:italic;font-weight:400;
+    font-size:44px;color:var(--coral);margin:34px 0 28px;}
+  .subhead{font-family:var(--serif);font-weight:600;font-size:30px;color:var(--coral);
+    margin:42px 0 14px;letter-spacing:-.01em;}
+  .punch{font-family:var(--serif);font-weight:500;font-size:25px;line-height:1.32;
+    color:var(--ink);border-left:3px solid var(--coral);padding:6px 0 6px 24px;
+    margin:34px 0;}
+  .dots{color:var(--coral);opacity:.55;letter-spacing:.5em;font-size:13px;
+    text-align:center;margin:50px 0;}
+  strong{font-weight:600;color:var(--ink);}
+  .body em,.mute em,.beat em{font-style:italic;}
+  .teal{color:var(--teal);}
+
+  /* mechanisms list (not 3-box; a numbered ledger) */
+  .moves{margin:30px 0 10px;border-top:1px solid var(--hair);}
+  .move{display:flex;gap:22px;padding:22px 0;border-bottom:1px solid var(--hair);align-items:baseline;}
+  .move .n{font-family:var(--serif);font-style:italic;font-size:30px;color:var(--teal);
+    flex:0 0 42px;line-height:1;}
+  .move .mt{font-size:16px;line-height:1.55;color:var(--ink);}
+  .move .mt b{font-family:var(--serif);font-weight:600;font-size:18px;color:var(--ink);}
+  .move .mt .src{display:block;margin-top:6px;font-size:11px;letter-spacing:.16em;
+    text-transform:uppercase;color:var(--coral);}
+
+  /* signature */
+  .sig{margin-top:54px;padding-top:30px;border-top:1px solid var(--hair);}
+  .sig .name{font-family:var(--serif);font-size:21px;color:var(--ink);}
+  .sig .role{font-size:12.5px;letter-spacing:.18em;text-transform:uppercase;
+    color:var(--muted);margin-top:6px;}
+
+  /* footer */
+  .foot{display:flex;align-items:center;gap:11px;margin-top:70px;padding-top:26px;
+    border-top:1px solid var(--hair);color:var(--muted);font-size:11px;
+    letter-spacing:.2em;text-transform:uppercase;}
+  .foot .mark{width:20px;height:24px;}
+
+  @media (max-width:560px){
+    h1{font-size:44px;} .mega{font-size:40px;} .giant{font-size:30px;}
+    .word-divider{font-size:36px;} .subhead{font-size:25px;} .dek{font-size:19px;}
+  }
+</style>
+</head>
+<body>
+<div class="wrap">
+
+  <!-- MASTHEAD -->
+  <div class="masthead">
+    <div class="brand">
+      <svg class="mark" viewBox="0 0 44 52" aria-label="People Equation">
+        <ellipse cx="22" cy="21" rx="12.5" ry="14.5" fill="none" stroke="#74B7AF" stroke-width="2.4"/>
+        <line x1="22" y1="4" x2="22" y2="49" stroke="#74B7AF" stroke-width="2.4" stroke-linecap="round"/>
+        <line x1="14.5" y1="9.5" x2="29.5" y2="9.5" stroke="#E2774F" stroke-width="2.8" stroke-linecap="round"/>
+      </svg>
+      <div>
+        <div class="pub">Field&nbsp;Notes</div>
+        <div class="sub">People Equation · TenX Labs</div>
+      </div>
+    </div>
+    <div class="issue">Issue 01<br>June 2026</div>
+  </div>
+
+  <!-- HERO -->
+  <div class="kicker">On AI enablement · A note between practitioners</div>
+  <h1>The tools are in.<span class="q">Will the work change?</span></h1>
+  <p class="dek">A peer note on the distance between a workforce that has been trained on AI — and a function that actually runs on it.</p>
+
+  <div class="rule"></div>
+
+  <!-- BEAT 1 — every day -->
+  <p class="mute">Most enterprise AI rollouts run the same script, and it's a sensible one. Licences get bought. A vendor runs the training. People learn the features — the prompt that drafts the email, the one that summarises the meeting, the one that cleans up the deck. Usage gets measured. A few champions get named.</p>
+  <p class="beat">By month three, the adoption dashboard looks healthy.</p>
+
+  <!-- BEAT 2 — until one day -->
+  <div class="word-divider">Then.</div>
+  <p class="body">Somewhere between month three and month six, you notice the number you actually care about hasn't moved. Adoption is up. The work is the same. The cycle that took thirty-odd months still takes thirty-odd months. People are <em>using</em> AI.</p>
+  <p class="mega">The work didn't <em>change.</em></p>
+
+  <!-- BEAT 3 — diagnosis -->
+  <p class="body">The cause isn't the training. It's what the training was designed to do. A workshop delivers a skill — how to operate the tool. It was never built to do the two things that actually move a function: hold a habit past the quarter, and rewire the workflow so the time saved compounds into something the business can see.</p>
+  <p class="beat">Personal productivity and functional transformation are not the same project. They aren't even the same design.</p>
+
+  <div class="dots">· · ·</div>
+
+  <!-- BEAT 4 — evidence, inline -->
+  <p class="mute">Two things become clear when you've watched enough of these programmes from the inside.</p>
+
+  <div class="subhead">Sandvik.</div>
+  <p class="body">What made AI stick on the floor wasn't the classroom. It was that people learned on their own live work — instrumented, timed before and after — so the hours saved were a number on a real task, not a self-reported guess on a survey. The skill carried production stakes from day one. Nothing was practised on a toy example.</p>
+
+  <div class="subhead">Selerix.</div>
+  <p class="body">What kept fluency from fading after the workshops wasn't enthusiasm. It was structure. The repetitive tasks were mapped <em>first</em>. Prompts were built in the company's own language, on the company's own workflows. People practised against benchmarked challenges until the new way was simply the way. And a handful of power users were given a real, named role in keeping it alive — not a badge, a remit. Governance ran alongside the whole thing: not as a brake, but as the thing that let people move without asking permission every time.</p>
+
+  <p class="body">Different sectors. Different stakes. The same quiet finding: in both, what sustained the work was a layer sitting <em>between</em> the training and the daily job.</p>
+
+  <!-- BEAT 5 — deeper insight -->
+  <p class="giant">There's a layer the standard rollout <em>doesn't name.</em></p>
+  <p class="body">Training covers the skill. Governance covers the rules. Champions cover the evangelism. But the part in between — the structured practice that turns a skill into a habit, and a habit into a workflow that is genuinely faster — is just assumed to happen on its own.</p>
+  <p class="punch">It doesn't happen on its own. It has to be built.</p>
+  <p class="body">Call it the practice layer. It's the whole difference between a workforce that <em>can</em> use AI and a function that <em>runs</em> on it.</p>
+
+  <div class="dots">· · ·</div>
+
+  <!-- BEAT 6 — what we built (4 mechanisms, AI Gym one of them) -->
+  <p class="body">So we stopped leaving that layer to chance and started building it on purpose. Four moves, run in sequence. None of them a slideshow.</p>
+
+  <div class="moves">
+    <div class="move"><div class="n">i</div><div class="mt"><b>Start at the work, not the tool.</b> We sit with the people closest to the job to find the repetitive tasks that quietly eat the week — then build a prompt library in their own terminology, on their own workflows.<span class="src">Anchored at Selerix</span></div></div>
+    <div class="move"><div class="n">ii</div><div class="mt"><b>The AI Gym.</b> Short, timed, hands-on challenges drawn from real jobs — done at their own desks, debriefed, repeated until the new way feels normal. Skill becomes habit through reps, the way a gym builds muscle.<span class="src">Productised across engagements</span></div></div>
+    <div class="move"><div class="n">iii</div><div class="mt"><b>Measure the work, not the logins.</b> The same real tasks, timed before and after, quality scored blind. The metric is the work itself — and it can't be gamed by opening the app.<span class="src">Anchored at Sandvik</span></div></div>
+    <div class="move"><div class="n">iv</div><div class="mt"><b>Give the champions a structure.</b> A named role with time and a remit, so adoption has an owner after we leave. Governance sized to accelerate, not to gate.<span class="src">Productised across engagements</span></div></div>
+  </div>
+
+  <!-- BEAT 7 — new normal -->
+  <p class="body" style="margin-top:34px;">What changes when the practice layer is in place is structural, not motivational. The time saved stops being a line on a dashboard and starts showing up inside the workflow. Individual productivity compounds into functional output. The pipeline of new use cases keeps generating itself — because the people doing the work are now the ones who see them.</p>
+  <p class="giant">Month six looks <em>better</em> than month three.</p>
+
+  <div class="rule"></div>
+
+  <!-- BEAT 8 — close -->
+  <p class="body">If you're standing at the start of a rollout — licences in hand, training about to begin — the question worth sitting with isn't whether people will use the tools. They will, for a while. It's whether the work itself will be different a year from now.</p>
+  <p class="beat">That's a design decision. It's the one most programmes skip.</p>
+  <p class="body">Happy to compare notes — no agenda beyond it. The people I find most useful to talk to are usually the ones running the same problem on their own ground.</p>
+
+  <div class="sig">
+    <div class="name">Deepak Singh</div>
+    <div class="role">CPTO · TenX Labs</div>
+  </div>
+
+  <!-- FOOTER -->
+  <div class="foot">
+    <svg class="mark" viewBox="0 0 44 52">
+      <ellipse cx="22" cy="21" rx="12.5" ry="14.5" fill="none" stroke="#74B7AF" stroke-width="2.6"/>
+      <line x1="22" y1="4" x2="22" y2="49" stroke="#74B7AF" stroke-width="2.6" stroke-linecap="round"/>
+      <line x1="14.5" y1="9.5" x2="29.5" y2="9.5" stroke="#E2774F" stroke-width="3" stroke-linecap="round"/>
+    </svg>
+    <span>People Equation · TenX Labs · Field Notes 01</span>
+  </div>
+
+</div>
+</body>
+</html>
